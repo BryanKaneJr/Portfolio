@@ -1,4 +1,5 @@
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { markdownToHtml } from './markdown';
 
@@ -164,9 +165,17 @@ export function buildSite(srcDir: string, outDir: string, c: SiteConfig, policyM
       .replaceAll('{{ADDRESS}}', c.address ? escapeAttr(c.address) : notSet)
       .replaceAll('{{EFFECTIVE_DATE}}', c.effectiveDate ? escapeAttr(c.effectiveDate) : notSet)
       .replaceAll('{{CONTACT_EMAIL}}', email);
+  // Each stylesheet link carries a hash of the file (/home.css?v=1a2b3c4d5e), so a changed stylesheet is a new
+  // address. Cloudflare lets browsers keep CSS for 4 hours: on 2026-12-19 the redesigned pages showed with the old
+  // stylesheet in browsers that had visited earlier that day.
+  const stampCss = (html: string) =>
+    html.replace(/href="\/([\w-]+\.css)"/g, (link, file: string) => {
+      const path = join(srcDir, file);
+      return existsSync(path) ? `href="/${file}?v=${createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 10)}"` : link;
+    });
   const listed: string[] = [];
   const page = (html: string, rel: string) => {
-    let out = showStores(fill(html), c);
+    let out = showStores(fill(stampCss(html)), c);
     if (out.includes('{{JSON_LD}}')) {
       const description = /<meta name="description" content="([^"]*)">/.exec(out)?.[1]?.replace(/&amp;/g, '&') ?? '';
       out = out.replace('{{JSON_LD}}', jsonLd(c, description));

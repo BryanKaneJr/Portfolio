@@ -26,6 +26,9 @@ test('builds the invite site with both verification files and the store links', 
     assert.match(readFileSync(join(out, '_redirects'), 'utf8'), /^\/invite\/\*\s+\/invite\s+200$/m);
     assert.match(readFileSync(join(out, '_headers'), 'utf8'), /apple-app-site-association\n\s+Content-Type: application\/json/);
     assert.ok(existsSync(join(out, 'dr-scroll.webp')) && existsSync(join(out, 'style.css')));
+    // A changed stylesheet gets a new address, so no browser shows a new page with an old stylesheet.
+    assert.match(readFileSync(join(out, 'index.html'), 'utf8'), /href="\/home\.css\?v=[0-9a-f]{10}"/);
+    assert.match(invite, /href="\/style\.css\?v=[0-9a-f]{10}"/);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
