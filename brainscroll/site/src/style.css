@@ -1,56 +1,103 @@
-/* The invite site: BrainScroll's own colours (app/src/theme/tokens.ts), system fonts, nothing loaded from anywhere else. */
+/* Every page but the home page: the invite page, the privacy policy, account deletion, the 404 page, and Fat Bat's
+   support pages. The same daylight look as the home page (home.css, the Piatone family design guide); Fat Bat's
+   pages wear his own cave colours (body.cave). Nunito from this site, nothing loaded from anywhere else. */
+@font-face { font-family: "Nunito"; font-weight: 500; font-display: swap; src: url("/fonts/nunito-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 800; font-display: swap; src: url("/fonts/nunito-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 900; font-display: swap; src: url("/fonts/nunito-latin-900-normal.woff2") format("woff2"); }
+
 :root {
-  --bg: #131f24;
-  --surface: #202f36;
-  --border: #37464f;
-  --brand: #7856ff;
-  --brand-edge: #5031c2;
-  --brand-text: #ae9dff;
-  --text: #f7f9fc;
-  --muted: #a7b0c0;
+  --page: #f8f6ff;
+  --paper: #ffffff;
+  --ink: #141e24;
+  --muted: #4a5463;
+  --line: #e4def7;
+  --action: #5834ca;
+  --action-edge: #3f2496;
+  --action-ink: #ffffff;
+  --link: #5834ca;
+}
+/* Fat Bat: the cave (#222E51), white type, and Play green for the action (11.5:1 under its dark label). */
+body.cave {
+  --page: #222e51;
+  --paper: #0b1222;
+  --ink: #ffffff;
+  --muted: #c3cadb;
+  --line: #34416a;
+  --action: #9cde46;
+  --action-edge: #5e8f22;
+  --action-ink: #0b1222;
+  --link: #b9ec7a;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); }
+html, body { margin: 0; background: var(--page); color: var(--ink); }
 body {
-  font: 17px/1.5 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 500 18px/1.6 "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
   display: flex;
-  justify-content: center;
-  padding: 32px 16px 48px;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 18px;
 }
-main { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 20px; text-align: center; }
-.mascot { width: 160px; height: 160px; margin: 0 auto; }
-.eyebrow { margin: 0; color: var(--brand-text); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; font-size: 13px; }
-h1 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 900; }
-p { margin: 0; color: var(--muted); }
-.card { background: var(--surface); border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-.code { font: 900 32px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.18em; color: var(--text); }
-.steps { text-align: left; margin: 0; padding-left: 22px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
-.steps strong { color: var(--text); }
-.button {
-  display: block; text-decoration: none; text-align: center; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 16px 20px; border-radius: 16px; color: #fff; background: var(--brand); border-bottom: 4px solid var(--brand-edge);
-}
-.button.secondary { background: var(--surface); border: 2px solid var(--border); border-bottom-width: 4px; color: var(--text); }
-.button:active { transform: translateY(2px); border-bottom-width: 2px; }
-.buttons { display: flex; flex-direction: column; gap: 12px; }
+img { max-width: 100%; }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
 [hidden] { display: none !important; }
-.fine { font-size: 14px; }
 
-/* Text pages: the privacy policy and account deletion. */
-body { flex-direction: column; align-items: center; }
+/* The BrainScroll name at the top, back to the home page. */
+.top { width: 100%; max-width: 680px; padding: 14px 0; }
+.brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 20px; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+
+main { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 20px; text-align: center; padding: 20px 0 8px; }
+.mascot { width: 160px; height: 160px; margin: 0 auto; }
+.eyebrow { margin: 0; color: var(--link); font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; font-size: 13px; }
+h1 { margin: 0; font-size: 32px; line-height: 1.15; font-weight: 900; letter-spacing: -0.01em; }
+p { margin: 0; color: var(--muted); }
+.card { background: var(--paper); border: 2px solid var(--line); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.code { font: 900 32px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.18em; color: var(--ink); }
+.steps { text-align: left; margin: 0; padding-left: 22px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+.steps strong { color: var(--ink); }
+
+/* Buttons: the app's raised press, as on the home page. */
+.button {
+  display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px;
+  text-decoration: none; text-align: center; font-weight: 900; font-size: 17px;
+  border-radius: 16px; color: var(--action-ink); background: var(--action); box-shadow: 0 5px 0 var(--action-edge);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.button.secondary { background: var(--paper); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 5px 0 var(--line); }
+.button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--action-edge); }
+.button.secondary:hover { box-shadow: 0 7px 0 var(--line); }
+.button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--action-edge); }
+.button.secondary:active { box-shadow: 0 1px 0 var(--line); }
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .button:hover, .button:active { transform: none; box-shadow: 0 5px 0 var(--action-edge); }
+  .button.secondary:hover, .button.secondary:active { box-shadow: 0 5px 0 var(--line); }
+}
+.buttons { display: flex; flex-direction: column; gap: 16px; }
+.fine { font-size: 15px; }
+
+/* Text pages: the privacy policies, account deletion and Fat Bat's support page. */
 main.doc { max-width: 680px; text-align: left; gap: 0; }
 main.doc h1 { margin-bottom: 16px; }
-main.doc h2 { margin: 28px 0 8px; font-size: 21px; font-weight: 900; }
+main.doc h2 { margin: 30px 0 8px; font-size: 22px; font-weight: 900; line-height: 1.25; }
+main.doc h3 { margin: 22px 0 6px; font-size: 18px; font-weight: 800; }
 main.doc p, main.doc li { color: var(--muted); margin: 0 0 12px; }
-main.doc strong { color: var(--text); }
+main.doc strong { color: var(--ink); }
 main.doc ul, main.doc ol { padding-left: 22px; margin: 0 0 12px; }
-main.doc code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; color: var(--text); }
+main.doc code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; color: var(--ink); }
 /* An app's icon at the top of its support page (fat-bat.html). */
 main.doc .app-icon { width: 96px; height: 96px; border-radius: 22px; margin: 0 0 20px; }
-main.doc h3 { margin: 20px 0 6px; font-size: 17px; font-weight: 800; }
 main.doc .store-badge { display: inline-block; line-height: 0; }
 main.doc .store-badge img { height: 48px; width: auto; }
-a { color: var(--brand-text); }
-footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
-footer a { color: var(--muted); }
+
+/* The footer: the page's links, then Piatone's signature. */
+footer { width: 100%; max-width: 680px; margin-top: 48px; padding: 18px 0 28px; border-top: 2px solid var(--line); color: var(--muted); font-size: 15px; font-weight: 800; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 20px; }
+footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
+footer a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+footer a:hover { color: var(--ink); }
+.made-by { gap: 8px; text-decoration: none; }
+.made-by:hover { text-decoration: underline; }
+.made-by img { width: 22px; height: 22px; }
+footer li { display: flex; align-items: center; min-height: 44px; }
