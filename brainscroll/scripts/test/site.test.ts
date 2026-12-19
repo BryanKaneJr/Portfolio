@@ -48,7 +48,9 @@ test('without the IDs it still builds plain pages, and says what is missing', ()
 test('the invite page loads nothing from anywhere else', () => {
   for (const f of ['invite.html', 'index.html']) {
     const html = readFileSync(join(src, f), 'utf8');
-    const external = [...html.matchAll(/(?:src|href)="(https?:[^"]*)"/g)].map((m) => m[1]);
+    // Anything the page itself fetches (images, scripts, stylesheets, fonts). A plain link out, such as the
+    // "Made by Piatone" credit, loads nothing until it's followed, so <a href> is allowed.
+    const external = [...html.matchAll(/<(?!a\s)[^>]*?\b(?:src|srcset|href)="(https?:[^"]*)"/g)].map((m) => m[1]);
     assert.deepEqual(external, [], `${f} loads ${external.join(', ')}`);
   }
 });

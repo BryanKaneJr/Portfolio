@@ -12,211 +12,257 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#131F24">
+  <meta name="theme-color" content="#F8F6FF">
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/nunito-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/nunito-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/home.css">
   {{JSON_LD}}
 </head>
 <body>
   <!-- The home page (brainscroll.app). Built by npm run site:build; no trackers, nothing loaded from other sites.
-       The build shows the store badges whose links are set and the right "coming soon" note (showStores). -->
+       The build shows the store badges whose links are set and the right "coming soon" note (showStores).
+       Look: the Piatone family design guide's "BrainScroll in daylight" (2026-12-19): a lilac page, the app's
+       violet for actions, the dark app screens kept whole inside the App Store images, Dr. Scroll as the guide. -->
   <header class="bar">
     <a class="brand" href="/"><img src="/img/brand/icon-96.png" alt="" width="32" height="32">BrainScroll</a>
-    <a class="pill" href="#get">Get the app</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#support">Support</a>
+    </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">The daily learning app</p>
-      <h1>Stop scrolling.<br><span>Start leveling.</span></h1>
-      <p class="lead">BrainScroll is a learning app that turns a few minutes a day into real knowledge, one level at a time. Short, well-made lessons, smart review so it sticks, and a brain that visibly grows.</p>
-      <div class="stores" id="get">
-        <a class="badge" data-store="apple" href="{{APP_STORE_URL}}" hidden><img src="/img/badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-        <a class="badge" data-store="play" href="{{PLAY_STORE_URL}}" hidden><img src="/img/badges/google-play.png" alt="Get it on Google Play" width="161" height="48"></a>
-        <p class="soon" data-soon="all" hidden>Coming soon to iPhone and Android.</p>
-        <p class="soon" data-soon="play" hidden>Android coming soon</p>
-        <p class="soon" data-soon="apple" hidden>iPhone coming soon</p>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Stop scrolling. Start leveling.</p>
+          <h1>How far away is Andromeda?</h1>
+          <p class="answer">About 2.5 million light-years.</p>
+          <p class="lead">BrainScroll explores one idea at a time: a few illustrated cards, then three questions at the end of each level.</p>
+          <div class="actions" id="get">
+            <a class="button" href="#how">See a lesson</a>
+            <div class="stores">
+              <a class="badge" data-store="apple" href="{{APP_STORE_URL}}" hidden><img src="/img/badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+              <a class="badge" data-store="play" href="{{PLAY_STORE_URL}}" hidden><img src="/img/badges/google-play.png" alt="Get it on Google Play" width="161" height="48"></a>
+              <p class="soon" data-soon="all" hidden>Coming soon to iPhone and Android.</p>
+              <p class="soon" data-soon="play" hidden>Android coming soon</p>
+              <p class="soon" data-soon="apple" hidden>iPhone coming soon</p>
+            </div>
+          </div>
+          <p class="cost">Free to download. No ads.</p>
+        </div>
+        <div class="hero-art">
+          <img class="mascot" src="/img/mascot/wave.webp" alt="Dr. Scroll, waving" width="512" height="512">
+          <img class="shot" src="/img/store/01-learning-card-400.webp" srcset="/img/store/01-learning-card-400.webp 400w, /img/store/01-learning-card-720.webp 640w" sizes="(min-width: 900px) 330px, 62vw" alt="A short illustrated lesson card about the Andromeda galaxy. Caption: Turn scrolling into learning." width="400" height="869" fetchpriority="high">
+        </div>
       </div>
-    </div>
-    <div class="hero-art">
-      <img class="mascot big" src="/img/mascot/wave.webp" alt="Dr. Scroll, waving" width="220" height="220">
-      <div class="phone"><img src="/img/screens/home.webp" alt="The BrainScroll home screen: up next, and every subject to pick from" width="390" height="847"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="band">
-    <div class="section-head">
-      <img class="mascot" src="/img/mascot/pointing.webp" alt="" width="120" height="120">
-      <div>
-        <p class="eyebrow">How it works</p>
-        <h2>A level a day, and it actually sticks</h2>
+    <section class="band white" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <img class="mascot" src="/img/mascot/pointing.webp" alt="" width="512" height="512" loading="lazy">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2>One idea, then three questions</h2>
+            <p>Each level is a short lesson. The cards make one idea click, and the questions check it while it's fresh.</p>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>
+            <img class="shot" src="/img/store/07-take-another-look-400.webp" alt="After a wrong answer, the card that explains it comes back. Caption: Get it wrong. Learn why." width="400" height="869" loading="lazy">
+            <h3>Answer three questions</h3>
+            <p>Your first try earns the XP. Miss one and the card that explains it comes back, then you try again until it's yours.</p>
+          </li>
+          <li>
+            <img class="shot" src="/img/store/05-level-complete-400.webp" alt="A level complete screen with XP earned. Caption: Level up what you know." width="400" height="869" loading="lazy">
+            <h3>Level up what you know</h3>
+            <p>Clear the level to earn XP and move that skill one level closer to 100.</p>
+          </li>
+          <li>
+            <img class="shot" src="/img/store/06-practice-400.webp" alt="The practice screen for reviewing skills. Caption: Review it. Build on it." width="400" height="869" loading="lazy">
+            <h3>Review it, build on it</h3>
+            <p>Review brings back ideas you've learned when they're due. It's always open, even after today's new levels.</p>
+          </li>
+        </ol>
       </div>
-    </div>
-    <div class="steps">
-      <article class="card">
-        <div class="phone small"><img src="/img/screens/lesson.webp" alt="A learning card: Andromeda, the nearest large spiral galaxy" width="390" height="847" loading="lazy"></div>
-        <h3>Learn in levels</h3>
-        <p>Each level is a few short cards that make one idea click, then three questions. Real ideas, explained well, no filler.</p>
-      </article>
-      <article class="card">
-        <div class="phone small"><img src="/img/screens/question.webp" alt="A missed answer, with the card that explains it" width="390" height="847" loading="lazy"></div>
-        <h3>Get it wrong, then get it right</h3>
-        <p>Your first try earns the XP. Miss one and you see the card that explains it, then try again until it's yours.</p>
-      </article>
-      <article class="card">
-        <div class="phone small"><img src="/img/screens/complete.webp" alt="Level complete with XP earned" width="390" height="847" loading="lazy"></div>
-        <h3>Remember it for good</h3>
-        <p>Smart review brings ideas back just before you'd forget them, so what you learn this week is still there next year.</p>
-      </article>
-    </div>
-  </section>
+    </section>
 
-  <section class="split">
-    <div class="split-copy">
-      <p class="eyebrow">Your brain, leveled up</p>
-      <h2>Watch everything you know grow</h2>
-      <p>Every level you clear raises your brain level and fills your subject ring. Climb a tree from Level 1 to 100 to master it and earn its gold star, collect trophies along the way, and keep a streak going on the days you learn.</p>
-    </div>
-    <div class="split-art">
-      <div class="phone"><img src="/img/screens/profile.webp" alt="Your profile: the brain ring with your avatar, level and stats" width="390" height="847" loading="lazy"></div>
-      <div class="phone offset"><img src="/img/screens/skill-map.webp" alt="A skill tree's path of levels, with its chapter pinned at the top" width="390" height="847" loading="lazy"></div>
-    </div>
-  </section>
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <img class="mascot" src="/img/mascot/juggling-planets.webp" alt="" width="512" height="512" loading="lazy">
+          <div>
+            <p class="eyebrow">What you can learn</p>
+            <h2>26 skill trees, 100 levels each</h2>
+            <p>History, science, geography, the arts, how the world works and how we think. Pick a tree and start at Level 1.</p>
+          </div>
+        </div>
+        <div class="subjects-grid">
+          <img class="shot" src="/img/store/02-home-400.webp" alt="The home screen with skills such as History, Science and Geography. Caption: 26 skills. Follow your curiosity." width="400" height="869" loading="lazy">
+          <div class="subjects">
+            <div class="subject">
+              <h3>History</h3>
+              <ul class="trees">
+                <li><img src="/img/avatars/ancient_egypt.webp" alt="" width="64" height="64" loading="lazy"><span>Ancient Egypt</span></li>
+                <li><img src="/img/avatars/ancient_greece.webp" alt="" width="64" height="64" loading="lazy"><span>Ancient Greece</span></li>
+                <li><img src="/img/avatars/ancient_rome.webp" alt="" width="64" height="64" loading="lazy"><span>Ancient Rome</span></li>
+                <li><img src="/img/avatars/middle_ages.webp" alt="" width="64" height="64" loading="lazy"><span>The Middle Ages</span></li>
+                <li><img src="/img/avatars/us_history.webp" alt="" width="64" height="64" loading="lazy"><span>US History</span></li>
+              </ul>
+            </div>
+            <div class="subject">
+              <h3>Science</h3>
+              <ul class="trees">
+                <li><img src="/img/avatars/animals.webp" alt="" width="64" height="64" loading="lazy"><span>The Animal Kingdom</span></li>
+                <li><img src="/img/avatars/astronomy.webp" alt="" width="64" height="64" loading="lazy"><span>Astronomy</span></li>
+                <li><img src="/img/avatars/chemistry.webp" alt="" width="64" height="64" loading="lazy"><span>Chemistry</span></li>
+                <li><img src="/img/avatars/human_body.webp" alt="" width="64" height="64" loading="lazy"><span>The Human Body</span></li>
+              </ul>
+            </div>
+            <div class="subject">
+              <h3>Geography</h3>
+              <ul class="trees">
+                <li><img src="/img/avatars/earth_climate.webp" alt="" width="64" height="64" loading="lazy"><span>Earth, Weather &amp; Climate</span></li>
+                <li><img src="/img/avatars/oceans.webp" alt="" width="64" height="64" loading="lazy"><span>The Oceans</span></li>
+                <li><img src="/img/avatars/world_geography.webp" alt="" width="64" height="64" loading="lazy"><span>World Geography</span></li>
+              </ul>
+            </div>
+            <div class="subject">
+              <h3>Arts &amp; Culture</h3>
+              <ul class="trees">
+                <li><img src="/img/avatars/architecture.webp" alt="" width="64" height="64" loading="lazy"><span>Architecture</span></li>
+                <li><img src="/img/avatars/art_history.webp" alt="" width="64" height="64" loading="lazy"><span>Art History</span></li>
+                <li><img src="/img/avatars/film_tv.webp" alt="" width="64" height="64" loading="lazy"><span>Film &amp; TV</span></li>
+                <li><img src="/img/avatars/literature.webp" alt="" width="64" height="64" loading="lazy"><span>Literature</span></li>
+                <li><img src="/img/avatars/music.webp" alt="" width="64" height="64" loading="lazy"><span>Music</span></li>
+              </ul>
+            </div>
+            <div class="subject">
+              <h3>How the World Works</h3>
+              <ul class="trees">
+                <li><img src="/img/avatars/how_money_works.webp" alt="" width="64" height="64" loading="lazy"><span>How Money Works</span></li>
+                <li><img src="/img/avatars/computers.webp" alt="" width="64" height="64" loading="lazy"><span>Computers &amp; the Internet</span></li>
+                <li><img src="/img/avatars/everyday_technology.webp" alt="" width="64" height="64" loading="lazy"><span>Everyday Technology</span></li>
+                <li><img src="/img/avatars/government.webp" alt="" width="64" height="64" loading="lazy"><span>How Government Works</span></li>
+              </ul>
+            </div>
+            <div class="subject">
+              <h3>Mind &amp; Reasoning</h3>
+              <ul class="trees">
+                <li><img src="/img/avatars/logic.webp" alt="" width="64" height="64" loading="lazy"><span>Logic &amp; Critical Thinking</span></li>
+                <li><img src="/img/avatars/philosophy.webp" alt="" width="64" height="64" loading="lazy"><span>Philosophy</span></li>
+                <li><img src="/img/avatars/probability.webp" alt="" width="64" height="64" loading="lazy"><span>Probability &amp; Statistics</span></li>
+                <li><img src="/img/avatars/psychology.webp" alt="" width="64" height="64" loading="lazy"><span>Psychology</span></li>
+                <li><img src="/img/avatars/religions.webp" alt="" width="64" height="64" loading="lazy"><span>World Religions</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section class="split reverse">
-    <div class="split-copy">
-      <img class="mascot" src="/img/mascot/crown.webp" alt="" width="120" height="120">
-      <p class="eyebrow">Learn with friends</p>
-      <h2>A weekly league at your level</h2>
-      <p>Add friends with a link or a username. Every week you join a league of up to 20 learners. The top three win bonus XP, and the top five move up a tier, from Quartz all the way to the Crown. Cheer each other on with hearts. No chat, no comments, just learning.</p>
-    </div>
-    <div class="split-art">
-      <div class="phone"><img src="/img/screens/league.webp" alt="A weekly league ranked by XP" width="390" height="847" loading="lazy"></div>
-    </div>
-  </section>
+    <section class="band white">
+      <div class="wrap split">
+        <div class="split-copy">
+          <p class="eyebrow">Your progress</p>
+          <h2>From curious to Level 100</h2>
+          <p>Every level you clear raises your brain level and fills your subject ring. Climb a tree from Level 1 to 100 to master it and earn its gold star, collect trophies along the way, and keep a streak going on the days you learn.</p>
+        </div>
+        <div class="pair">
+          <img class="shot" src="/img/store/03-skill-map-400.webp" srcset="/img/store/03-skill-map-400.webp 400w, /img/store/03-skill-map-720.webp 640w" sizes="(min-width: 900px) 270px, 44vw" alt="A skill's path of levels winding up a map. Caption: From curious to Level 100." width="400" height="869" loading="lazy">
+          <img class="shot" src="/img/store/09-profile-400.webp" alt="A profile with Knowledge Level and trophies. Caption: Watch your knowledge grow." width="400" height="869" loading="lazy">
+        </div>
+      </div>
+    </section>
 
-  <section class="band">
-    <div class="section-head">
-      <img class="mascot" src="/img/mascot/juggling-planets.webp" alt="" width="120" height="120">
-      <div>
-        <p class="eyebrow">What you can learn</p>
-        <h2>26 skill trees, 100 levels each</h2>
+    <section class="band">
+      <div class="wrap split reverse">
+        <div class="split-copy">
+          <img class="mascot" src="/img/mascot/crown.webp" alt="" width="512" height="512" loading="lazy">
+          <p class="eyebrow">Learn with friends</p>
+          <h2>A weekly league at your level</h2>
+          <p>Add friends with a link or a username. Every week you join a league of up to 20 learners. The top three win bonus XP, and the top five move up a tier, from Quartz all the way to the Crown. Cheer each other on with hearts. No chat, no comments, just learning.</p>
+        </div>
+        <div class="pair one">
+          <img class="shot" src="/img/store/08-leagues-400.webp" alt="A weekly league table. Caption: A little friendly competition." width="400" height="869" loading="lazy">
+        </div>
       </div>
-    </div>
-    <div class="subjects">
-      <div class="subject">
-        <h3>History</h3>
-        <ul class="trees">
-          <li><img src="/img/avatars/ancient_egypt.webp" alt="" width="72" height="72" loading="lazy"><span>Ancient Egypt</span></li>
-          <li><img src="/img/avatars/ancient_greece.webp" alt="" width="72" height="72" loading="lazy"><span>Ancient Greece</span></li>
-          <li><img src="/img/avatars/ancient_rome.webp" alt="" width="72" height="72" loading="lazy"><span>Ancient Rome</span></li>
-          <li><img src="/img/avatars/middle_ages.webp" alt="" width="72" height="72" loading="lazy"><span>The Middle Ages</span></li>
-          <li><img src="/img/avatars/us_history.webp" alt="" width="72" height="72" loading="lazy"><span>US History</span></li>
-        </ul>
-      </div>
-      <div class="subject">
-        <h3>Science</h3>
-        <ul class="trees">
-          <li><img src="/img/avatars/animals.webp" alt="" width="72" height="72" loading="lazy"><span>The Animal Kingdom</span></li>
-          <li><img src="/img/avatars/astronomy.webp" alt="" width="72" height="72" loading="lazy"><span>Astronomy</span></li>
-          <li><img src="/img/avatars/chemistry.webp" alt="" width="72" height="72" loading="lazy"><span>Chemistry</span></li>
-          <li><img src="/img/avatars/human_body.webp" alt="" width="72" height="72" loading="lazy"><span>The Human Body</span></li>
-        </ul>
-      </div>
-      <div class="subject">
-        <h3>Geography</h3>
-        <ul class="trees">
-          <li><img src="/img/avatars/earth_climate.webp" alt="" width="72" height="72" loading="lazy"><span>Earth, Weather & Climate</span></li>
-          <li><img src="/img/avatars/oceans.webp" alt="" width="72" height="72" loading="lazy"><span>The Oceans</span></li>
-          <li><img src="/img/avatars/world_geography.webp" alt="" width="72" height="72" loading="lazy"><span>World Geography</span></li>
-        </ul>
-      </div>
-      <div class="subject">
-        <h3>Arts &amp; Culture</h3>
-        <ul class="trees">
-          <li><img src="/img/avatars/architecture.webp" alt="" width="72" height="72" loading="lazy"><span>Architecture</span></li>
-          <li><img src="/img/avatars/art_history.webp" alt="" width="72" height="72" loading="lazy"><span>Art History</span></li>
-          <li><img src="/img/avatars/film_tv.webp" alt="" width="72" height="72" loading="lazy"><span>Film &amp; TV</span></li>
-          <li><img src="/img/avatars/literature.webp" alt="" width="72" height="72" loading="lazy"><span>Literature</span></li>
-          <li><img src="/img/avatars/music.webp" alt="" width="72" height="72" loading="lazy"><span>Music</span></li>
-        </ul>
-      </div>
-      <div class="subject">
-        <h3>How the World Works</h3>
-        <ul class="trees">
-          <li><img src="/img/avatars/how_money_works.webp" alt="" width="72" height="72" loading="lazy"><span>How Money Works</span></li>
-          <li><img src="/img/avatars/computers.webp" alt="" width="72" height="72" loading="lazy"><span>Computers &amp; the Internet</span></li>
-          <li><img src="/img/avatars/everyday_technology.webp" alt="" width="72" height="72" loading="lazy"><span>Everyday Technology</span></li>
-          <li><img src="/img/avatars/government.webp" alt="" width="72" height="72" loading="lazy"><span>How Government Works</span></li>
-        </ul>
-      </div>
-      <div class="subject">
-        <h3>Mind &amp; Reasoning</h3>
-        <ul class="trees">
-          <li><img src="/img/avatars/logic.webp" alt="" width="72" height="72" loading="lazy"><span>Logic &amp; Critical Thinking</span></li>
-          <li><img src="/img/avatars/philosophy.webp" alt="" width="72" height="72" loading="lazy"><span>Philosophy</span></li>
-          <li><img src="/img/avatars/probability.webp" alt="" width="72" height="72" loading="lazy"><span>Probability &amp; Statistics</span></li>
-          <li><img src="/img/avatars/psychology.webp" alt="" width="72" height="72" loading="lazy"><span>Psychology</span></li>
-          <li><img src="/img/avatars/religions.webp" alt="" width="72" height="72" loading="lazy"><span>World Religions</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="voices">
-    <!-- Testers' own words (owner, 2026-11-11), as written: no names, no stars, nothing added. Another app's name
-         appears only inside a tester's quote, as plain text (no logo or look), and never goes in the App Store listing. -->
-    <div class="voices-head">
-      <p class="eyebrow">From our testers</p>
-      <h2>Scrolling, but you learn something</h2>
-    </div>
-    <div class="quotes">
-      <figure class="card quote">
-        <blockquote>
-          <h3>Actually makes scrolling feel productive</h3>
-          <p>I downloaded this thinking I'd use it for like 5 minutes and forget about it. Now I'm randomly learning stuff every day instead of just scrolling through nonsense lol. Pretty cool idea.</p>
-        </blockquote>
-      </figure>
-      <figure class="card quote">
-        <blockquote>
-          <h3>Duolingo but for everything??</h3>
-          <p>The XP and leveling system is what got me. I keep doing one more lesson just to level up my skills. Honestly surprised how much I'm remembering.</p>
-        </blockquote>
-      </figure>
-      <figure class="card quote">
-        <blockquote>
-          <h3>Unfortunately I'm learning things</h3>
-          <p>Came here to kill time. Now I know random astronomy facts and apparently care about keeping my streak alive. Not sure how that happened but I'm into it.</p>
-        </blockquote>
-      </figure>
-      <figure class="card quote">
-        <blockquote>
-          <h3>A refreshing change of pace</h3>
-          <p>Simple concept, well executed. Short lessons, interesting subjects, and no need to commit half an hour to learning something. Exactly what I wanted.</p>
-        </blockquote>
-      </figure>
-    </div>
-  </section>
+    <section class="band white voices">
+      <!-- Testers' own words (owner, 2026-11-11), as written: no names, no stars, nothing added. Another app's name
+           appears only inside a tester's quote, as plain text (no logo or look), and never goes in the App Store listing. -->
+      <div class="wrap">
+        <div class="voices-head">
+          <p class="eyebrow">From our testers</p>
+          <h2>Scrolling, but you learn something</h2>
+        </div>
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote>
+              <h3>Actually makes scrolling feel productive</h3>
+              <p>I downloaded this thinking I'd use it for like 5 minutes and forget about it. Now I'm randomly learning stuff every day instead of just scrolling through nonsense lol. Pretty cool idea.</p>
+            </blockquote>
+          </figure>
+          <figure class="quote">
+            <blockquote>
+              <h3>Duolingo but for everything??</h3>
+              <p>The XP and leveling system is what got me. I keep doing one more lesson just to level up my skills. Honestly surprised how much I'm remembering.</p>
+            </blockquote>
+          </figure>
+          <figure class="quote">
+            <blockquote>
+              <h3>Unfortunately I'm learning things</h3>
+              <p>Came here to kill time. Now I know random astronomy facts and apparently care about keeping my streak alive. Not sure how that happened but I'm into it.</p>
+            </blockquote>
+          </figure>
+          <figure class="quote">
+            <blockquote>
+              <h3>A refreshing change of pace</h3>
+              <p>Simple concept, well executed. Short lessons, interesting subjects, and no need to commit half an hour to learning something. Exactly what I wanted.</p>
+            </blockquote>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-  <section class="free">
-    <img class="app-icon" src="/img/brand/icon-3d.webp" alt="The BrainScroll app icon: Dr. Scroll in a gold crown" width="288" height="320" loading="lazy">
-    <h2>Free to learn, for real</h2>
-    <p>Every subject is free. You get new levels every day, and review is always open. Unlimited only removes the daily limit for people who want more in one sitting. No ads, no lives, nothing locked behind a paywall.</p>
-    <div class="stores">
-      <a class="badge" data-store="apple" href="{{APP_STORE_URL}}" hidden><img src="/img/badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-      <a class="badge" data-store="play" href="{{PLAY_STORE_URL}}" hidden><img src="/img/badges/google-play.png" alt="Get it on Google Play" width="161" height="48"></a>
-      <p class="soon" data-soon="all" hidden>Coming soon to iPhone and Android.</p>
-      <p class="soon" data-soon="play" hidden>Android coming soon</p>
-      <p class="soon" data-soon="apple" hidden>iPhone coming soon</p>
-    </div>
-  </section>
+    <section class="band free">
+      <div class="wrap">
+        <img class="app-icon" src="/img/brand/icon-3d.webp" alt="The BrainScroll app icon: Dr. Scroll in a gold crown" width="288" height="320" loading="lazy">
+        <h2>Free to learn, for real</h2>
+        <p>Every subject is free. You get new levels every day, and review is always open. Unlimited only removes the daily limit for people who want more in one sitting. No ads, no lives, nothing locked behind a paywall.</p>
+        <div class="stores">
+          <a class="badge" data-store="apple" href="{{APP_STORE_URL}}" hidden><img src="/img/badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+          <a class="badge" data-store="play" href="{{PLAY_STORE_URL}}" hidden><img src="/img/badges/google-play.png" alt="Get it on Google Play" width="161" height="48"></a>
+          <p class="soon" data-soon="all" hidden>Coming soon to iPhone and Android.</p>
+          <p class="soon" data-soon="play" hidden>Android coming soon</p>
+          <p class="soon" data-soon="apple" hidden>iPhone coming soon</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <footer class="foot">
-    <img class="mascot tiny" src="/img/mascot/whisper.webp" alt="" width="64" height="64">
-    <p><a href="/privacy">Privacy</a> · <a href="/delete-account">Delete your account</a></p>
-    <p>Questions or help: {{CONTACT_EMAIL}}</p>
-    <p class="fine">BrainScroll</p>
+  <footer class="foot" id="support">
+    <div class="wrap">
+      <div class="help">
+        <img class="mascot" src="/img/mascot/whisper.webp" alt="" width="512" height="512" loading="lazy">
+        <div>
+          <h2>Support</h2>
+          <p>Questions or help: {{CONTACT_EMAIL}}</p>
+          <ul class="links">
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/delete-account">Delete your account</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="signoff">
+        <p>BrainScroll</p>
+        <a class="made-by" href="https://piatone.com"><img src="/img/piatone/ripple.svg" alt="" width="24" height="24">Made by Piatone</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
